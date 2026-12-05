@@ -11,55 +11,33 @@
 
     <div class="gallery-grid">
         <a href="video-galleries/snowangels.html">
-            <video src="video-galleries/videos/snowangels.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+            <video src="video-galleries/videos/snowangels.webm" autoplay playsinline muted loop></video>
         </a>
         <a href="video-galleries/riotriotriot.html">
-            <video src="video-galleries/videos/riotriotriot.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+            <video src="video-galleries/videos/riotriotriot.webm" autoplay playsinline muted loop></video>
         </a>
         <a href="video-galleries/4themom3nt.html">
-            <video src="video-galleries/videos/4themom3nt.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+            <video src="video-galleries/videos/4themom3nt.webm" autoplay playsinline muted loop></video>
         </a>
         <a href="video-galleries/cosmicrays.html">
-            <video src="video-galleries/videos/cosmicrays.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+            <video src="video-galleries/videos/cosmicrays.webm" autoplay playsinline muted loop></video>
         </a>
         <a href="video-galleries/socialloafers.html">
-            <video src="video-galleries/videos/socialloafers.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+            <video src="video-galleries/videos/socialloafers.webm" autoplay playsinline muted loop></video>
         </a>
         <a href="video-galleries/indianadunes.html">
-            <video src="video-galleries/videos/indianadunes.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+            <video src="video-galleries/videos/indianadunes.webm" autoplay playsinline muted loop></video>
         </a>
         <a href="video-galleries/eyesdidntletmeopen.html">
-            <video src="video-galleries/videos/eyesdidntletmeopen.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+            <video src="video-galleries/videos/eyesdidntletmeopen.webm" autoplay playsinline muted loop></video>
         </a>
         <a href="video-galleries/woav.html">
-            <video src="video-galleries/videos/woav.webm" data-preview-time="0.1" playsinline muted loop preload="metadata"></video>
+            <video src="video-galleries/videos/woav.webm" autoplay playsinline muted loop></video>
         </a>
         <a href="video-galleries/halfpastsleep.html">
-            <video src="video-galleries/videos/halfpastsleep.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+            <video src="video-galleries/videos/halfpastsleep.webm" autoplay playsinline muted loop></video>
         </a>
     </div>
-
-    <script>
-        document.querySelectorAll(".gallery-grid video").forEach((video) => {
-            const previewTime = () => Math.min(
-                Number(video.dataset.previewTime),
-                Math.max(0, video.duration - 0.05)
-            );
-
-            video.addEventListener("loadedmetadata", () => {
-                video.currentTime = previewTime();
-            });
-            video.addEventListener("mouseenter", () => {
-                video.play().catch((error) => {
-                    console.error("Unable to play gallery preview:", error);
-                });
-            });
-            video.addEventListener("mouseleave", () => {
-                video.pause();
-                video.currentTime = previewTime();
-            });
-        });
-    </script>
 
     <div class="bottom-nav">
         <div class="bottom-nav-button"><a href="creative-work.html"><strong>go back</strong></a></div>
