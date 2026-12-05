@@ -3,11 +3,6 @@ a {
     color: black;
 }
 
-.gallery-description a:hover,
-.gallery-description a:focus-visible {
-    text-decoration: underline;
-}
-
 .vl {
     border-left: 1px solid black;
     height: 20%;
@@ -96,7 +91,7 @@ div.content img {
 .bottom-nav {
     bottom: 0px;
     cursor: pointer;
-    width: 100vw;
+    width: 100%;
     height: 5vh;
     display: flex;
     justify-content: center;
@@ -168,7 +163,7 @@ div.content img {
 
     .bottom-nav {
         position: static;
-        width: 100vw;
+        width: 100%;
         height: auto;
         padding: 10px 0;
         flex-direction: column;

@@ -5,50 +5,104 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rui Serizawa | 芹澤 琉唯</title>
     <link rel="stylesheet" href="include/style.css" />
-    <link rel="stylesheet" href="./include/gallery-style.css" />
 </head>
 
-<body style="background-color:#c1c1c1;">    
-    <div class="gallery-description">
-        * suggested
-    </div>
-    <div class="gallery-title">2026</div>
-    <div class="gallery-content">
-        <video src="./video-galleries/snowangels.webm" playsinline autoplay muted loop></video>
-    </div>
-    <div class="gallery-description">
-        <a href="https://youtube.com/playlist?list=PLLjGuqpNUfeA&si=KxdhIHU0mw4vxNQ1" target="_blank">snowangel</a><br>
-    </div>
-    <div class="gallery-title">2025</div>
-    <div class="gallery-content">
-        <video src="./video-galleries/4themom3nt.webm" playsinline autoplay muted loop></video>
-    </div>
-    <div class="gallery-description">
-        <a href="https://youtu.be/OtSyMyZcY5g" target="_blank">*riotriotriot</a><br>
-        <a href="https://youtu.be/CxZVaPus5AI" target="_blank">*4themom3nt</a> (<a href="https://youtu.be/66LiKo9v77g" target="_blank">plsdontsmoke</a>)<br>
-        <a href="https://youtu.be/is9qJ3HHbZI" target="_blank">eyesdidntletmeopen</a><br>
-        <a href="https://youtu.be/e6RMnrsbQrE" target="_blank">cosmicrays</a><br>
-    </div>
-    <div class="gallery-title">2024</div>
-    <div class="gallery-content">
-        <video src="./video-galleries/woav.webm" playsinline autoplay muted loop></video>
-    </div>
-    <div class="gallery-description">
-        <a href="https://youtu.be/wiklBTa6MrA" target="_blank">socialloafers</a><br>
-        <a href="https://youtu.be/nfiEs3auN5A" target="_blank">indianadunes</a><br>
-        <a href="https://youtube.com/playlist?list=PLEyejNMoNKso&si=v0bVZf7-V834qL5u" target="_blank">wordsonavine</a><br>
+<body style="background-color:#c1c1c1;">
+
+    <div class="gallery-grid">
+        <a href="video-galleries/snowangels.html">
+            <video src="video-galleries/videos/snowangels.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+        </a>
+        <a href="video-galleries/riotriotriot.html">
+            <video src="video-galleries/videos/riotriotriot.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+        </a>
+        <a href="video-galleries/4themom3nt.html">
+            <video src="video-galleries/videos/4themom3nt.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+        </a>
+        <a href="video-galleries/cosmicrays.html">
+            <video src="video-galleries/videos/cosmicrays.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+        </a>
+        <a href="video-galleries/socialloafers.html">
+            <video src="video-galleries/videos/socialloafers.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+        </a>
+        <a href="video-galleries/indianadunes.html">
+            <video src="video-galleries/videos/indianadunes.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+        </a>
+        <a href="video-galleries/eyesdidntletmeopen.html">
+            <video src="video-galleries/videos/eyesdidntletmeopen.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+        </a>
+        <a href="video-galleries/woav.html">
+            <video src="video-galleries/videos/woav.webm" data-preview-time="0.1" playsinline muted loop preload="metadata"></video>
+        </a>
+        <a href="video-galleries/halfpastsleep.html">
+            <video src="video-galleries/videos/halfpastsleep.webm" data-preview-time="0" playsinline muted loop preload="metadata"></video>
+        </a>
     </div>
 
+    <script>
+        document.querySelectorAll(".gallery-grid video").forEach((video) => {
+            const previewTime = () => Math.min(
+                Number(video.dataset.previewTime),
+                Math.max(0, video.duration - 0.05)
+            );
 
-    <div class="gallery-title">2023</div>
-    <div class="gallery-content">
-        <video src="./video-galleries/halfpastsleep.webm" playsinline autoplay muted loop></video>
-    </div>
-    <div class="gallery-description">
-        <a href="https://youtu.be/eZfVKoR9KpI" target="_blank">*halfpastsleep</a><br>
-    </div>
+            video.addEventListener("loadedmetadata", () => {
+                video.currentTime = previewTime();
+            });
+            video.addEventListener("mouseenter", () => {
+                video.play().catch((error) => {
+                    console.error("Unable to play gallery preview:", error);
+                });
+            });
+            video.addEventListener("mouseleave", () => {
+                video.pause();
+                video.currentTime = previewTime();
+            });
+        });
+    </script>
+
     <div class="bottom-nav">
-        <div class="bottom-nav-button"><a href="./creative-work.html"><strong>go back</strong></a></div>
+        <div class="bottom-nav-button"><a href="creative-work.html"><strong>go back</strong></a></div>
     </div>
 </body>
+
+<style>
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding: 100px;
+}
+
+.gallery-grid > a {
+    display: block;
+    flex: 0 1 auto;
+    max-width: 100%;
+}
+
+.gallery-grid video {
+    display: block;
+    width: auto;
+    height: 200px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .gallery-grid video {
+        width: 90vw;
+        height: auto;
+        max-width: 100%;
+    }
+}
+</style>
+
 </html>
