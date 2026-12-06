@@ -12,7 +12,7 @@
 <body style="background-color:#c1c1c1;">
     <div class="content">
         <p><a class="hidden-link" href="photos.html">photography</a></p>
-        <p><a class="hidden-link" href="videos.html">videography</a></p>
+        <p><a class="hidden-link" id="videography-link" href="videos.html">videography</a></p>
     </div>
     <div class="vl"></div>
 
@@ -36,6 +36,16 @@
     <div class="footer">
         Last updated: December, 2026
     </div>
+    <script>
+        const mobileViewport = window.matchMedia("(max-width: 768px)");
+        const videographyLink = document.getElementById("videography-link");
+        const updateVideographyLink = () => {
+            videographyLink.href = mobileViewport.matches ? "mobile-videos.html" : "videos.html";
+        };
+
+        updateVideographyLink();
+        mobileViewport.addEventListener("change", updateVideographyLink);
+    </script>
 </body>
 
 </html>
